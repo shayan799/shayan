@@ -53,7 +53,7 @@ collections:
             widget: "list"
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Cover Image", name: "cover", widget: "image" }
+              - { label: "Cover Image", name: "cover", widget: "image", required: false }
               - { label: "Upper Text", name: "upper_text", widget: "string", required: false }
               - { label: "Logo", name: "logo", widget: "image", required: false }
               - { label: "Show Logo", name: "show_logo", widget: "boolean", default: false }
