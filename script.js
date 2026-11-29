@@ -270,8 +270,8 @@ async function loadSocialLinks() {
             if (social.platform.toLowerCase() === "instagram") {
     link.innerHTML = `
         <svg viewBox="0 0 24 24"
-             width="27"
-             height="27"
+             width="50"
+             height="50"
              fill="none"
              stroke="currentColor"
              stroke-width="1.8"
