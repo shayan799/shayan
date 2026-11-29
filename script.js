@@ -267,7 +267,16 @@ async function loadSocialLinks() {
 
             link.className = "social-link";
             link.href = validUrl.href;
-            link.textContent = social.platform;
+            if (social.platform.toLowerCase() === "instagram") {
+    const logo = document.createElement("img");
+
+    logo.src = "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/instagram.svg";
+    logo.alt = "Instagram";
+
+    link.appendChild(logo);
+} else {
+    return;
+}
             link.target = "_blank";
             link.rel = "noopener noreferrer";
             link.setAttribute("aria-label", `Visit ${social.platform}`);
