@@ -1,7 +1,9 @@
 
 /* ================================
-   SHAYAN — LIQUID GLASS EXPERIMENT
+   SHAYAN — LIQUID GLASS DESIGN
 ================================ */
+
+/* THEME VARIABLES */
 
 :root {
     --bg: #050505;
@@ -17,7 +19,9 @@
     --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 }
 
-body.light-mode {
+/* LIGHT THEME VARIABLES */
+
+body[data-theme="light"] {
     --bg: #ffffff;
     --text: #111813;
     --muted: #647067;
@@ -30,7 +34,7 @@ body.light-mode {
     --shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
 }
 
-/* Reset */
+/* RESET */
 
 * {
     margin: 0;
@@ -50,9 +54,10 @@ body {
     line-height: 1.7;
     transition: background 0.3s, color 0.3s;
     overflow-x: hidden;
+    padding-top: 65px;
 }
 
-/* Typography */
+/* TYPOGRAPHY */
 
 h1, h2, h3 {
     line-height: 1.2;
@@ -68,37 +73,55 @@ p {
     color: var(--muted);
 }
 
-/* Liquid Glass Foundation */
+/* LIQUID GLASS FOUNDATION */
 
 .glass,
-nav,
 .interest-card,
 .skill-card,
 .about-panel,
 .contact-container {
     background: var(--glass);
     border: 1px solid var(--glass-border);
+
     backdrop-filter: blur(28px) saturate(180%);
     -webkit-backdrop-filter: blur(28px) saturate(180%);
+
     box-shadow:
         inset 0 1px 0 var(--glass-highlight),
         inset 0 -1px 0 rgba(255,255,255,0.035),
         var(--shadow);
 }
 
-/* Navigation */
+/* FULL-WIDTH FIXED LIQUID GLASS HEADER */
 
 nav {
-    position: sticky;
-    top: 14px;
-    z-index: 100;
-    width: min(1100px, calc(100% - 32px));
-    margin: 14px auto;
-    padding: 13px 24px;
-    border-radius: 24px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    width: 100%;
+    margin: 0;
+    padding: 15px 5%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+
+    background: rgba(255,255,255,0.12);
+
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.25),
+        0 4px 25px rgba(0,0,0,0.08);
+
+    transition: background 0.3s, border-color 0.3s;
 }
 
 nav a {
@@ -113,18 +136,45 @@ nav a:hover {
     color: var(--accent);
 }
 
-/* Theme Toggle */
+/* DARK GLASS HEADER IN LIGHT THEME */
+
+body[data-theme="light"] nav {
+    background: rgba(15,18,16,0.78);
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+body[data-theme="light"] nav a {
+    color: #ffffff;
+}
+
+body[data-theme="light"] nav a:hover {
+    color: #08A04B;
+}
+
+/* THEME TOGGLE */
 
 #theme-toggle {
     cursor: pointer;
-    background: var(--glass-strong);
-    border: 1px solid var(--glass-border);
-    color: var(--text);
+
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #ffffff;
+
     border-radius: 50px;
-    padding: 8px 13px;
+    padding: 9px 14px;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    transition: 0.25s;
 }
 
-/* Hero */
+#theme-toggle:hover {
+    transform: translateY(-2px);
+    background: rgba(255,255,255,0.25);
+}
+
+/* HERO */
 
 .hero {
     min-height: 85vh;
@@ -168,7 +218,7 @@ nav a:hover {
     justify-content: center;
 }
 
-/* Buttons */
+/* BUTTONS */
 
 .button {
     display: inline-block;
@@ -188,6 +238,7 @@ nav a:hover {
     color: var(--text);
     background: var(--glass);
     border: 1px solid var(--glass-border);
+
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
 }
@@ -196,7 +247,7 @@ nav a:hover {
     transform: translateY(-3px);
 }
 
-/* General Sections */
+/* GENERAL SECTIONS */
 
 .section {
     width: min(1100px, calc(100% - 40px));
@@ -208,7 +259,7 @@ nav a:hover {
     margin-bottom: 28px;
 }
 
-/* About Me — Unified Glass Panel */
+/* ABOUT ME — UNIFIED GLASS PANEL */
 
 .about-panel {
     padding: clamp(24px, 5vw, 48px);
@@ -224,6 +275,7 @@ nav a:hover {
     position: absolute;
     inset: 0;
     pointer-events: none;
+
     background: linear-gradient(
         135deg,
         rgba(255,255,255,0.13),
@@ -252,7 +304,7 @@ nav a:hover {
     color: var(--muted);
 }
 
-/* Interest Cards */
+/* INTEREST CARDS */
 
 .card-container {
     display: grid;
@@ -264,14 +316,18 @@ nav a:hover {
     min-height: 320px;
     border-radius: 25px;
     padding: 24px;
+
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
+
     position: relative;
     overflow: hidden;
     isolation: isolate;
+
     background-size: cover;
     background-position: center;
+
     transition: transform 0.3s, border-color 0.3s;
 }
 
@@ -285,6 +341,7 @@ nav a:hover {
     position: absolute;
     inset: 0;
     z-index: -1;
+
     background: linear-gradient(
         to top,
         rgba(0,0,0,0.78),
@@ -313,11 +370,14 @@ nav a:hover {
     position: absolute;
     width: 64px;
     height: 64px;
+
     object-fit: contain;
     padding: 9px;
+
     border-radius: 16px;
     background: rgba(255,255,255,0.12);
     border: 1px solid rgba(255,255,255,0.25);
+
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
 }
@@ -342,7 +402,7 @@ nav a:hover {
     right: 18px;
 }
 
-/* Skills */
+/* SKILLS */
 
 .skills-container {
     display: grid;
@@ -361,14 +421,14 @@ nav a:hover {
     margin-bottom: 10px;
 }
 
-/* Contact */
+/* CONTACT */
 
 .contact-container {
     padding: 35px;
     border-radius: 26px;
 }
 
-/* Footer */
+/* FOOTER */
 
 footer {
     text-align: center;
@@ -377,9 +437,9 @@ footer {
     color: var(--muted);
 }
 
-/* Light Mode */
+/* LIGHT THEME INTEREST CARDS */
 
-body.light-mode .interest-card::before {
+body[data-theme="light"] .interest-card::before {
     background: linear-gradient(
         to top,
         rgba(0,0,0,0.65),
@@ -387,7 +447,7 @@ body.light-mode .interest-card::before {
     );
 }
 
-/* Responsive */
+/* RESPONSIVE */
 
 @media (max-width: 700px) {
     nav {
@@ -413,6 +473,8 @@ body.light-mode .interest-card::before {
         min-height: 280px;
     }
 }
+
+/* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
     *,
