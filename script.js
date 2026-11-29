@@ -187,7 +187,7 @@ async function loadInterests() {
                     ? interest.logo_position
                     : "top-right";
 
-                logo.classList.add(`logo-${position}`);
+                logo.classList.add(position);
 
                 card.appendChild(logo);
             }
@@ -225,9 +225,67 @@ async function loadInterests() {
 
 
 // ================================
+// LOAD SOCIAL LINKS FROM CMS
+// ================================
+
+async function loadSocialLinks() {
+    try {
+        const data = await loadData("contact.yml");
+        const container = document.getElementById("social-links");
+
+        if (!container || !data || !Array.isArray(data.social_links)) {
+            return;
+        }
+
+        container.replaceChildren();
+
+        data.social_links.forEach((social) => {
+            if (!social || social.visible === false || !social.platform || !social.url) {
+                return;
+            }
+
+            let url = social.url.trim();
+
+            if (!/^https?:\/\//i.test(url)) {
+                url = "https://" + url;
+            }
+
+            let validUrl;
+
+            try {
+                validUrl = new URL(url);
+            } catch {
+                console.warn("Invalid social link:", social.platform);
+                return;
+            }
+
+            if (!["https:", "http:"].includes(validUrl.protocol)) {
+                return;
+            }
+
+            const link = document.createElement("a");
+
+            link.className = "social-link";
+            link.href = validUrl.href;
+            link.textContent = social.platform;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.setAttribute("aria-label", `Visit ${social.platform}`);
+
+            container.appendChild(link);
+        });
+
+    } catch (error) {
+        console.error("Social links loading error:", error);
+    }
+}
+
+
+// ================================
 // START WEBSITE CONTENT LOADING
 // ================================
 
 loadHome();
 loadProfile();
 loadInterests();
+loadSocialLinks();
