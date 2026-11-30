@@ -561,10 +561,32 @@ body[data-theme="light"] .button:hover {
 
 /* INTEREST CARDS */
 
+/* INTEREST CARDS — RESPONSIVE GRID */
+
 .card-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
+    align-items: stretch;
+}
+
+.card-container > * {
+    min-width: 0;
+    width: 100%;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .card-container {
+        grid-template-columns: 1fr;
+    }
 }
 
 .interest-card {
