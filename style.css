@@ -1,6 +1,7 @@
 
 /* ==========================================
    SHAYAN — LIQUID GLASS DESIGN
+   STEP 2: BACKGROUND REFINEMENT
 ========================================== */
 
 /* THEME VARIABLES */
@@ -13,8 +14,8 @@
 
     --glass: rgba(255, 255, 255, 0.055);
     --glass-strong: rgba(255, 255, 255, 0.09);
-    --glass-border: rgba(255, 255, 255, 0.19);
-    --glass-highlight: rgba(255, 255, 255, 0.28);
+    --glass-border: rgba(255, 255, 255, 0.22);
+    --glass-highlight: rgba(255, 255, 255, 0.30);
 
     --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 }
@@ -22,17 +23,17 @@
 /* LIGHT THEME VARIABLES */
 
 body[data-theme="light"] {
-    --bg: #ffffff;
+    --bg: #f5f6f5;
     --text: #111813;
     --muted: #465249;
     --accent: #08A04B;
 
     --glass: rgba(255, 255, 255, 0.58);
     --glass-strong: rgba(255, 255, 255, 0.78);
-    --glass-border: rgba(20, 30, 23, 0.12);
+    --glass-border: rgba(20, 30, 23, 0.14);
     --glass-highlight: rgba(255, 255, 255, 0.95);
 
-    --shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.07);
 }
 
 /* RESET */
@@ -49,13 +50,70 @@ html {
 }
 
 body {
+    position: relative;
+    isolation: isolate;
+
     background: var(--bg);
     color: var(--text);
+
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.7;
+
     transition: background 0.3s, color 0.3s;
     overflow-x: hidden;
     padding-top: 100px;
+}
+
+/* AMBIENT BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 10%,
+            rgba(255, 255, 255, 0.075),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 85% 35%,
+            rgba(8, 160, 75, 0.055),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 50% 90%,
+            rgba(255, 255, 255, 0.035),
+            transparent 42%
+        );
+
+    opacity: 1;
+}
+
+/* LIGHT MODE BACKGROUND */
+
+body[data-theme="light"]::before {
+    background:
+        radial-gradient(
+            ellipse at 12% 8%,
+            rgba(255, 255, 255, 0.95),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 88% 30%,
+            rgba(8, 160, 75, 0.045),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 50% 95%,
+            rgba(190, 200, 193, 0.24),
+            transparent 45%
+        );
+
+    opacity: 1;
 }
 
 /* TYPOGRAPHY */
@@ -80,7 +138,8 @@ p {
 .interest-card,
 .skill-card,
 .about-panel,
-.contact-container {
+.contact-container,
+.contact {
     background: var(--glass);
     border: 1px solid var(--glass-border);
 
@@ -89,7 +148,7 @@ p {
 
     box-shadow:
         inset 0 1px 0 var(--glass-highlight),
-        inset 0 -1px 0 rgba(255,255,255,0.035),
+        inset 0 -1px 0 rgba(255,255,255,0.045),
         var(--shadow);
 }
 
@@ -129,13 +188,8 @@ nav {
         inset 0 -1px 0 rgba(255,255,255,0.05),
         0 8px 35px rgba(0,0,0,0.15);
 
-    transition:
-        background 0.3s ease,
-        border 0.3s ease,
-        box-shadow 0.3s ease;
+    transition: 0.3s ease;
 }
-
-/* NAVIGATION LINKS */
 
 nav a {
     color: var(--text);
@@ -149,10 +203,10 @@ nav a:hover {
     color: var(--accent);
 }
 
-/* LIGHT MODE — WHITE LIQUID GLASS HEADER */
+/* LIGHT MODE HEADER */
 
 body[data-theme="light"] nav {
-    background: rgba(255, 255, 255, 0.62);
+    background: rgba(255, 255, 255, 0.72);
     border: 1px solid rgba(0, 0, 0, 0.18);
 
     backdrop-filter: blur(35px) saturate(190%);
@@ -169,7 +223,7 @@ body[data-theme="light"] nav a {
 }
 
 body[data-theme="light"] nav a:hover {
-    color: #08A04B;
+    color: var(--accent);
 }
 
 /* THEME TOGGLE */
@@ -274,7 +328,7 @@ body[data-theme="light"] #theme-toggle {
     margin-bottom: 28px;
 }
 
-/* ABOUT ME — UNIFIED GLASS PANEL */
+/* ABOUT PANEL */
 
 .about-panel {
     padding: clamp(24px, 5vw, 48px);
@@ -293,7 +347,7 @@ body[data-theme="light"] #theme-toggle {
 
     background: linear-gradient(
         135deg,
-        rgba(255,255,255,0.13),
+        rgba(255,255,255,0.15),
         transparent 35%,
         transparent 70%,
         rgba(255,255,255,0.045)
@@ -443,6 +497,11 @@ body[data-theme="light"] #theme-toggle {
     border-radius: 26px;
 }
 
+.contact {
+    padding: 35px;
+    border-radius: 26px;
+}
+
 /* FOOTER */
 
 footer {
@@ -452,7 +511,7 @@ footer {
     color: var(--muted);
 }
 
-/* LIGHT MODE INTEREST CARD OVERLAY */
+/* LIGHT MODE INTEREST OVERLAY */
 
 body[data-theme="light"] .interest-card::before {
     background: linear-gradient(
