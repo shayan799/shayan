@@ -225,6 +225,46 @@ async function loadInterests() {
 
 
 // ================================
+// LOAD SKILLS & LEARNING
+// ================================
+
+async function loadSkills() {
+    try {
+        const data = await loadData("skills.yml");
+        const container = document.getElementById("skills-container");
+
+        if (!container || !data || !Array.isArray(data.items)) {
+            return;
+        }
+
+        container.replaceChildren();
+
+        data.items.forEach((skill) => {
+            if (!skill || skill.visible === false) {
+                return;
+            }
+
+            const card = document.createElement("article");
+            card.className = "skill-card";
+
+            const title = document.createElement("h3");
+            title.textContent = skill.title || "";
+
+            const description = document.createElement("p");
+            description.textContent = skill.description || "";
+
+            card.appendChild(title);
+            card.appendChild(description);
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Skills loading error:", error);
+    }
+}
+
+// ================================
 // LOAD SOCIAL LINKS FROM CMS
 // ================================
 
@@ -309,4 +349,5 @@ async function loadSocialLinks() {
 loadHome();
 loadProfile();
 loadInterests();
+loadSkills();
 loadSocialLinks();
