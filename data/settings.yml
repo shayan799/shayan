@@ -1,0 +1,6 @@
+site_title: Shayan
+default_theme: light
+navigation:
+  - visible: true
+    label: Instagram
+    target: instagram.com/endless_shayan
