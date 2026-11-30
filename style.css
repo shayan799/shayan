@@ -1,7 +1,7 @@
 
 /* ==========================================
    SHAYAN — LIQUID GLASS DESIGN
-   STEP 2: BACKGROUND REFINEMENT
+   BACKGROUND + BUTTON REFINEMENT
 ========================================== */
 
 /* THEME VARIABLES */
@@ -13,27 +13,27 @@
     --accent: #08A04B;
 
     --glass: rgba(255, 255, 255, 0.055);
-    --glass-strong: rgba(255, 255, 255, 0.09);
-    --glass-border: rgba(255, 255, 255, 0.22);
-    --glass-highlight: rgba(255, 255, 255, 0.30);
+    --glass-strong: rgba(255, 255, 255, 0.11);
+    --glass-border: rgba(255, 255, 255, 0.20);
+    --glass-highlight: rgba(255, 255, 255, 0.32);
 
-    --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.38);
 }
 
 /* LIGHT THEME VARIABLES */
 
 body[data-theme="light"] {
-    --bg: #f5f6f5;
+    --bg: #f4f5f4;
     --text: #111813;
     --muted: #465249;
     --accent: #08A04B;
 
-    --glass: rgba(255, 255, 255, 0.58);
+    --glass: rgba(255, 255, 255, 0.55);
     --glass-strong: rgba(255, 255, 255, 0.78);
-    --glass-border: rgba(20, 30, 23, 0.14);
+    --glass-border: rgba(20, 30, 23, 0.13);
     --glass-highlight: rgba(255, 255, 255, 0.95);
 
-    --shadow: 0 12px 40px rgba(0, 0, 0, 0.07);
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.09);
 }
 
 /* RESET */
@@ -64,7 +64,9 @@ body {
     padding-top: 100px;
 }
 
-/* AMBIENT BACKGROUND */
+/* ==========================================
+   LIQUID GLASS AMBIENT BACKGROUND
+========================================== */
 
 body::before {
     content: "";
@@ -75,22 +77,31 @@ body::before {
 
     background:
         radial-gradient(
-            ellipse at 15% 10%,
-            rgba(255, 255, 255, 0.075),
+            ellipse at 12% 8%,
+            rgba(255, 255, 255, 0.12),
+            transparent 34%
+        ),
+        radial-gradient(
+            ellipse at 88% 20%,
+            rgba(8, 160, 75, 0.09),
+            transparent 32%
+        ),
+        radial-gradient(
+            ellipse at 48% 55%,
+            rgba(110, 125, 135, 0.075),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 80% 90%,
+            rgba(255, 255, 255, 0.065),
             transparent 38%
         ),
-        radial-gradient(
-            ellipse at 85% 35%,
-            rgba(8, 160, 75, 0.055),
-            transparent 35%
-        ),
-        radial-gradient(
-            ellipse at 50% 90%,
-            rgba(255, 255, 255, 0.035),
-            transparent 42%
+        linear-gradient(
+            145deg,
+            #080a09 0%,
+            #101311 45%,
+            #050505 100%
         );
-
-    opacity: 1;
 }
 
 /* LIGHT MODE BACKGROUND */
@@ -99,21 +110,30 @@ body[data-theme="light"]::before {
     background:
         radial-gradient(
             ellipse at 12% 8%,
-            rgba(255, 255, 255, 0.95),
-            transparent 42%
-        ),
-        radial-gradient(
-            ellipse at 88% 30%,
-            rgba(8, 160, 75, 0.045),
+            rgba(255, 255, 255, 1),
             transparent 38%
         ),
         radial-gradient(
-            ellipse at 50% 95%,
-            rgba(190, 200, 193, 0.24),
-            transparent 45%
+            ellipse at 88% 20%,
+            rgba(8, 160, 75, 0.065),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 48% 55%,
+            rgba(180, 190, 183, 0.20),
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 80% 90%,
+            rgba(255, 255, 255, 0.85),
+            transparent 38%
+        ),
+        linear-gradient(
+            145deg,
+            #ffffff 0%,
+            #f0f2f0 50%,
+            #e9edea 100%
         );
-
-    opacity: 1;
 }
 
 /* TYPOGRAPHY */
@@ -132,7 +152,9 @@ p {
     color: var(--muted);
 }
 
-/* LIQUID GLASS FOUNDATION */
+/* ==========================================
+   LIQUID GLASS FOUNDATION
+========================================== */
 
 .glass,
 .interest-card,
@@ -148,7 +170,7 @@ p {
 
     box-shadow:
         inset 0 1px 0 var(--glass-highlight),
-        inset 0 -1px 0 rgba(255,255,255,0.045),
+        inset 0 -1px 0 rgba(255,255,255,0.05),
         var(--shadow);
 }
 
@@ -177,19 +199,21 @@ nav {
 
     border-radius: 24px;
 
-    background: rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.09);
     border: 1px solid rgba(255, 255, 255, 0.32);
 
-    backdrop-filter: blur(35px) saturate(190%);
-    -webkit-backdrop-filter: blur(35px) saturate(190%);
+    backdrop-filter: blur(38px) saturate(200%);
+    -webkit-backdrop-filter: blur(38px) saturate(200%);
 
     box-shadow:
-        inset 0 1px 1px rgba(255,255,255,0.30),
-        inset 0 -1px 0 rgba(255,255,255,0.05),
-        0 8px 35px rgba(0,0,0,0.15);
+        inset 0 1px 1px rgba(255,255,255,0.32),
+        inset 0 -1px 0 rgba(255,255,255,0.06),
+        0 10px 40px rgba(0,0,0,0.22);
 
     transition: 0.3s ease;
 }
+
+/* NAVIGATION LINKS */
 
 nav a {
     color: var(--text);
@@ -206,16 +230,16 @@ nav a:hover {
 /* LIGHT MODE HEADER */
 
 body[data-theme="light"] nav {
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(0, 0, 0, 0.18);
+    background: rgba(255, 255, 255, 0.68);
+    border: 1px solid rgba(0, 0, 0, 0.17);
 
-    backdrop-filter: blur(35px) saturate(190%);
-    -webkit-backdrop-filter: blur(35px) saturate(190%);
+    backdrop-filter: blur(38px) saturate(190%);
+    -webkit-backdrop-filter: blur(38px) saturate(190%);
 
     box-shadow:
-        inset 0 1px 1px rgba(255,255,255,0.95),
+        inset 0 1px 1px rgba(255,255,255,0.98),
         inset 0 -1px 0 rgba(0,0,0,0.025),
-        0 8px 35px rgba(0,0,0,0.08);
+        0 10px 40px rgba(0,0,0,0.09);
 }
 
 body[data-theme="light"] nav a {
@@ -226,24 +250,81 @@ body[data-theme="light"] nav a:hover {
     color: var(--accent);
 }
 
-/* THEME TOGGLE */
+/* ==========================================
+   CIRCULAR LIQUID GLASS THEME BUTTON
+========================================== */
 
 #theme-toggle {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
     color: #ffffff;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 14px;
+    font-size: 18px;
+    line-height: 1;
+
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.38);
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.25),
+        rgba(255,255,255,0.06)
+    );
+
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.40),
+        inset 0 -1px 2px rgba(0,0,0,0.10),
+        0 5px 18px rgba(0,0,0,0.20);
+
     cursor: pointer;
-    transition: background 0.3s ease, border-color 0.3s ease;
+    transition: 0.3s ease;
 }
+
+#theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.45),
+        0 7px 22px rgba(0,0,0,0.25);
+}
+
+/* LIGHT MODE — WHITE GLASS BUTTON */
 
 body[data-theme="light"] #theme-toggle {
-    color: #ffffff;
-    background: #111111;
-    border: 1px solid rgba(0, 0, 0, 0.65);
+    color: #111111;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.98),
+        rgba(235,238,235,0.78)
+    );
+
+    border: 1px solid rgba(0,0,0,0.20);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,1),
+        inset 0 -1px 2px rgba(0,0,0,0.04),
+        0 5px 18px rgba(0,0,0,0.10);
 }
 
-/* HERO */
+body[data-theme="light"] #theme-toggle:hover {
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,1),
+        0 7px 22px rgba(0,0,0,0.15);
+}
+
+/* ==========================================
+   HERO
+========================================== */
 
 .hero {
     min-height: 85vh;
@@ -287,32 +368,137 @@ body[data-theme="light"] #theme-toggle {
     justify-content: center;
 }
 
-/* BUTTONS */
+/* ==========================================
+   ALL WEBSITE BUTTONS — LIQUID GLASS
+========================================== */
 
 .button {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     padding: 12px 23px;
     border-radius: 30px;
+
     text-decoration: none;
-    transition: 0.25s;
+    font-weight: 600;
+
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid var(--glass-border);
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.16),
+        rgba(255,255,255,0.035)
+    );
+
+    color: var(--text);
+
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255,255,255,0.25),
+        inset 0 -1px 1px rgba(0,0,0,0.08),
+        0 6px 20px rgba(0,0,0,0.14);
+
+    transition: 0.3s ease;
 }
 
-.button.primary {
-    background: var(--accent);
-    color: #fff;
-    border: 1px solid var(--accent);
+.button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0.18),
+        transparent 45%,
+        rgba(255,255,255,0.04)
+    );
 }
+
+.button:hover {
+    transform: translateY(-3px);
+
+    border-color: rgba(255,255,255,0.42);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.30),
+        0 10px 28px rgba(0,0,0,0.22);
+}
+
+/* PRIMARY BUTTON — GREEN GLASS */
+
+.button.primary {
+    color: #ffffff;
+
+    background: linear-gradient(
+        145deg,
+        rgba(8,160,75,0.95),
+        rgba(4,105,49,0.82)
+    );
+
+    border: 1px solid rgba(100,255,165,0.42);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.32),
+        inset 0 -1px 2px rgba(0,0,0,0.12),
+        0 7px 24px rgba(8,160,75,0.20);
+}
+
+.button.primary:hover {
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.40),
+        0 10px 28px rgba(8,160,75,0.28);
+}
+
+/* SECONDARY BUTTON */
 
 .button.secondary {
     color: var(--text);
     background: var(--glass);
     border: 1px solid var(--glass-border);
-
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
 }
 
-.button:hover {
+/* LIGHT MODE BUTTONS */
+
+body[data-theme="light"] .button {
+    color: #111813;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.92),
+        rgba(235,238,235,0.65)
+    );
+
+    border: 1px solid rgba(0,0,0,0.13);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,1),
+        0 6px 20px rgba(0,0,0,0.08);
+}
+
+body[data-theme="light"] .button.primary {
+    color: #ffffff;
+
+    background: linear-gradient(
+        145deg,
+        #08A04B,
+        #087c3d
+    );
+
+    border: 1px solid rgba(8,160,75,0.50);
+
+    box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.35),
+        0 7px 22px rgba(8,160,75,0.17);
+}
+
+body[data-theme="light"] .button:hover {
     transform: translateY(-3px);
 }
 
@@ -492,14 +678,56 @@ body[data-theme="light"] #theme-toggle {
 
 /* CONTACT */
 
-.contact-container {
+.contact-container,
+.contact {
     padding: 35px;
     border-radius: 26px;
 }
 
-.contact {
-    padding: 35px;
-    border-radius: 26px;
+/* SOCIAL LINKS */
+
+.social-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.social-link {
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 19px;
+
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+    box-shadow:
+        inset 0 1px 1px var(--glass-highlight),
+        0 6px 20px rgba(0,0,0,0.12);
+
+    color: var(--accent);
+    text-decoration: none;
+
+    transition: 0.3s ease;
+}
+
+.social-link:hover {
+    transform: translateY(-4px);
+}
+
+.social-link img {
+    width: 27px;
+    height: 27px;
+    object-fit: contain;
 }
 
 /* FOOTER */
@@ -539,6 +767,12 @@ body[data-theme="light"] .interest-card::before {
         font-size: 12px;
     }
 
+    #theme-toggle {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+    }
+
     .hero {
         min-height: 75vh;
     }
@@ -549,6 +783,10 @@ body[data-theme="light"] .interest-card::before {
 
     .interest-card {
         min-height: 280px;
+    }
+
+    .social-links {
+        gap: 12px;
     }
 }
 
