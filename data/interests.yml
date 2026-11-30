@@ -1,6 +1,6 @@
 items:
   - show_logo: true
-    logo_position: bottom-left
+    logo_position: bottom-right
     visible: true
     title: Photography
     cover: /shayan/images/uploads/debit-card.png
