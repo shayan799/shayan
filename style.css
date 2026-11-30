@@ -690,6 +690,7 @@ body[data-theme="light"] .button:hover {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
     align-items: stretch;
+    margin-top: 32px;
 }
 
 .skills-container > * {
@@ -730,6 +731,9 @@ body[data-theme="light"] .button:hover {
 .contact {
     padding: 35px;
     border-radius: 26px;
+}
+#contact > .button {
+    margin-top: 24px;
 }
 
 /* SOCIAL LINKS */
