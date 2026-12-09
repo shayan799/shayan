@@ -144,6 +144,7 @@ async function loadProfile() {
 // LOAD INTERESTS
 // ================================
 
+
 async function loadInterests() {
     try {
         const data = await loadData("interests.yml");
@@ -156,7 +157,7 @@ async function loadInterests() {
         container.replaceChildren();
 
         data.items.forEach((interest) => {
-            if (interest.visible === false) {
+            if (!interest || interest.visible === false) {
                 return;
             }
 
@@ -164,8 +165,16 @@ async function loadInterests() {
             card.className = "interest-card";
 
             // Cover image
-            if (interest.cover) {
+            if (interest.cover && interest.show_cover !== false) {
                 card.style.backgroundImage = `url("${interest.cover}")`;
+                card.style.backgroundSize =
+                    interest.cover_fit === "contain" ? "contain" : "cover";
+
+                card.style.backgroundPosition =
+                    interest.cover_position || "center";
+                card.style.backgroundRepeat = "no-repeat";
+            } else {
+                card.style.backgroundImage = "none";
             }
 
             // Optional logo
@@ -188,7 +197,6 @@ async function loadInterests() {
                     : "top-right";
 
                 logo.classList.add(position);
-
                 card.appendChild(logo);
             }
 
@@ -196,7 +204,6 @@ async function loadInterests() {
             const textContainer = document.createElement("div");
             textContainer.className = "interest-card-content";
 
-            // Optional upper text
             if (interest.upper_text) {
                 const upperText = document.createElement("p");
 
@@ -206,9 +213,7 @@ async function loadInterests() {
                 textContainer.appendChild(upperText);
             }
 
-            // Main heading
             const title = document.createElement("h3");
-
             title.className = "interest-card-title";
             title.textContent = interest.title || "";
 
@@ -222,6 +227,7 @@ async function loadInterests() {
         console.error("Interests loading error:", error);
     }
 }
+
 
 
 // ================================
