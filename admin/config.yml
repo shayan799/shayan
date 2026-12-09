@@ -44,6 +44,7 @@ collections:
           - { label: "Interests", name: "interests", widget: "list" }
 
       # INTERESTS
+            # INTERESTS
       - name: "interests"
         label: "Interests"
         file: "data/interests.yml"
@@ -53,10 +54,37 @@ collections:
             widget: "list"
             fields:
               - { label: "Title", name: "title", widget: "string" }
+
               - { label: "Cover Image", name: "cover", widget: "image", required: false }
+              - { label: "Show Cover Image", name: "show_cover", widget: "boolean", default: true }
+
+              - label: "Image Fit"
+                name: "cover_fit"
+                widget: "select"
+                options:
+                  - { label: "Fill Card (Cover)", value: "cover" }
+                  - { label: "Show Entire Image (Contain)", value: "contain" }
+                default: "cover"
+
+              - label: "Image Position"
+                name: "cover_position"
+                widget: "select"
+                options:
+                  - { label: "Center", value: "center" }
+                  - { label: "Top", value: "center top" }
+                  - { label: "Bottom", value: "center bottom" }
+                  - { label: "Left", value: "left center" }
+                  - { label: "Right", value: "right center" }
+                  - { label: "Top Left", value: "left top" }
+                  - { label: "Top Right", value: "right top" }
+                  - { label: "Bottom Left", value: "left bottom" }
+                  - { label: "Bottom Right", value: "right bottom" }
+                default: "center"
+
               - { label: "Upper Text", name: "upper_text", widget: "string", required: false }
               - { label: "Logo", name: "logo", widget: "image", required: false }
               - { label: "Show Logo", name: "show_logo", widget: "boolean", default: false }
+
               - label: "Logo Position"
                 name: "logo_position"
                 widget: "select"
@@ -66,6 +94,7 @@ collections:
                   - { label: "Bottom Left", value: "bottom-left" }
                   - { label: "Bottom Right", value: "bottom-right" }
                 default: "top-right"
+
               - { label: "Icon or Emoji", name: "icon", widget: "string", required: false }
               - { label: "Description", name: "description", widget: "text", required: false }
               - { label: "Visible", name: "visible", widget: "boolean", default: true }
