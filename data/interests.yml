@@ -1,9 +1,11 @@
 items:
-  - show_logo: true
-    logo_position: bottom-right
-    visible: true
-    title: Photography
-    cover: /shayan/images/uploads/debit-card.png
+  - cover_fit: cover
     upper_text: THROUGH MY LENS
     logo: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZ3PkuHKUUabqH1LSZv86eDQQyY1NoOXRDDkDJZQto7w&s=10
+    show_logo: true
+    cover_position: center
+    visible: true
+    cover: /shayan/images/uploads/screenshot-2026-12-18-215559.png
+    title: Photography
     description: Capturing moments and perspectives
+    logo_position: bottom-right
